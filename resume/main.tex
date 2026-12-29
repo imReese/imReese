@@ -31,8 +31,8 @@
 \pagestyle{empty}
 \hyphenation{Mooncake}
 \raggedbottom
-\setlist[itemize]{leftmargin=1.05em,label={\rmfamily\textbullet},itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
-\newcommand{\cvsection}[1]{\par\vspace{7pt}{\rmfamily\fontsize{11.5}{15}\selectfont\bfseries #1}\par\vspace{2pt}\hrule height 0.3pt\vspace{4pt}}
+\setlist[itemize]{leftmargin=1.05em,label={\rmfamily\textbullet},itemsep=1.1pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\newcommand{\cvsection}[1]{\par\vspace{4pt}{\rmfamily\fontsize{11.5}{15}\selectfont\bfseries #1}\par\vspace{2pt}\hrule height 0.3pt\vspace{3pt}}
 \newcommand{\role}[3]{{\rmfamily\bfseries #1}\quad{\fontsize{10}{14}\selectfont #3}\hfill{\rmfamily\fontsize{10}{14}\selectfont #2}\par}
 \newcommand{\compactproject}[4]{{\rmfamily\bfseries\href{#3}{#1}}\quad{\fontsize{10}{14}\selectfont #4}\hfill{\rmfamily\fontsize{10}{14}\selectfont #2}\par}
 \newcommand{\lead}[1]{{\rmfamily\bfseries #1}：}
@@ -44,7 +44,7 @@
 \vspace{6pt}
 {\rmfamily\fontsize{10}{14}\selectfont +86 18510840710\quad |\quad \href{mailto:reese_duan@163.com}{reese\_duan@163.com}\quad |\quad \href{https://github.com/imReese}{github.com/imReese}}\par
 \vspace{6pt}
-{\rmfamily\bfseries 求职意向}\quad 大模型推理引擎 / 推理服务\quad |\quad 北京\par
+{\rmfamily\bfseries 求职意向}\quad 大模型推理引擎 / 推理系统研发\quad |\quad 北京\par
 \end{minipage}\hfill
 \begin{minipage}[c]{0.16\textwidth}
 \raggedleft
@@ -53,50 +53,53 @@
 \vspace{3pt}
 
 \cvsection{工作经历}
+\fontsize{10}{13.35}\selectfont
 \role{百度 · AI 计算 / 训推引擎组}{2025.06 - 至今}{软件工程师（大模型推理引擎）}
-负责百度智能云千帆 MaaS 平台 Attention Store 与 SGLang 的研发、性能优化及工程化。两个系统支撑多模型在线推理服务。
-\par\vspace{3pt}
-{\rmfamily\bfseries Attention Store（AS）}\par
-\begin{itemize}[topsep=2pt]
-\item 完善全局缓存索引的构建与同步机制、分层命中查询和预读接口。支持缓存感知调度与复用。
-\item 完成 AS 缓存与 SGLang 统一 radix 树的合并迁移。完善缓存读写和前缀复用，实际业务流量下缓存命中率达 90\%+。实现 PP 跨 Agent 缓存协同，支持缓存组生命周期管理、共同可读前缀、状态检查点、读取租约及失败回滚。
-\end{itemize}
-\vspace{2pt}
-{\rmfamily\bfseries SGLang}\par
-\begin{itemize}[topsep=2pt]
-\item \lead{模型工程化与执行优化}完成多模型适配、精度验证及 TP、多 DP、PP、DCP 部署。优化 Prefill 阶段的状态跟踪与执行计划。跨层复用元数据，减少主机与设备间的同步及重复内存分配。
-\item \lead{调度与资源管理}在 Mamba 请求准入时，按实际缺口预留状态槽位与缓冲区。缓存回载后，再次检查可用容量。协调 PP 请求取消、调度重放、KV 传输完成与资源回收的执行顺序。
+负责百度智能云千帆 MaaS 平台核心推理引擎与自研 Attention Store 的研发、性能优化和线上交付。
+\begin{itemize}
+\item \lead{业务成果}支撑主力模型大规模在线推理，面向真实业务流量优化长上下文 Prefill 性能，在高缓存命中场景下提升输入吞吐、降低首 Token 延迟，并保障服务稳定性。
+\item \lead{核心架构重构}研发 Global Scheduler，统一分布式推理调度，解耦请求准入、资源管理、组 batch 与模型执行，减少调度同步开销，支持多批次异步执行。
+\item \lead{异步执行与资源管理}优化缓存恢复、模型前向与跨设备数据传输的流水化协同，利用 GPUDirect RDMA 降低缓存搬运对 GPU 计算的干扰；完善请求取消、资源生命周期与异常回收机制。
+\item \lead{缓存系统}完成 Attention Store 与 SGLang 的 Radix Cache 集成，完善全局缓存索引、分层查询、预读与复用机制，支持混合注意力模型的 KV 与递归状态协同复用，保障缓存一致性与异常回退。
+\item \lead{运行时性能优化}基于 Nsight Systems 和源码分析 CPU/GPU 调度、批间空闲、算子与集合通信瓶颈，优化 Prefill 流水线、跨层元数据复用及缓存 IO 与计算的重叠。
+\item \lead{分布式推理工程化}完成多模型适配、精度与稳定性验证，具备 TP、DP、PP、DCP 及 P/D 分离工程实践，覆盖长上下文、多模态和约束解码等业务场景。
 \end{itemize}
 \vspace{3pt}
 \role{华为云 · 竖亥实验室}{2023.07 - 2024.07}{计算机体系结构研究工程师}
 \begin{itemize}
-\item 面向 MySQL、Redis 等云负载，使用 perf 和 Intel Pin 构建指令流分析工具。在 ChampSim 中实现并验证 TLB 动态调度策略，仿真中 IPC 提升 6\%。已申请发明专利。
-\item 分析指令级并行度，与海思、openEuler 协作验证新一代鲲鹏 SMT 优化策略。单核吞吐量提升 8\%。
+\item 面向 MySQL、Redis 等云负载进行硬件性能瓶颈分析，使用 perf、Intel Pin 构建指令流分析工具；利用 \mbox{ChampSim} 实现 TLB 动态调度策略，仿真 IPC 提升 \textbf{6\%}，已申请发明专利。
+\item 与海思、openEuler 协作，基于指令级并行度验证鲲鹏 SMT 软硬件优化，单核吞吐量提升 \textbf{8\%}。
 \end{itemize}
 \vspace{3pt}
 \role{华为数据存储产品线 · 基础设施开发部}{2022.05 - 2023.07}{软件开发工程师}
 \begin{itemize}
-\item 负责分布式存储控制面 Cluster Manager 的研发。工作包括基于 Paxos 的 CM 自身选主与客户端选主、DPC 客户端管理及集群生命周期管理。通过异步消息队列重构组件通信，降低模块耦合。
+\item 研发分布式存储控制面 Cluster Manager，负责基于 Paxos 的 CM 与客户端选主、DPC 客户端管理和集群生命周期管理；通过异步消息队列重构组件通信，降低耦合。
 \end{itemize}
 
 \cvsection{独立项目}
-\compactproject{SGLang-rs · Rust 推理引擎}{2026.05 - 至今}{https://github.com/imReese/sglang-rs}{Rust / gRPC / CUDA}
+\compactproject{SGLang-rs · Rust 推理引擎}{2026.05 - 至今}{https://github.com/imReese/sglang-rs}{Rust / gRPC}
 \begin{itemize}
-\item 分离调度、执行与路由。提供 OpenAI 兼容接口和 gRPC 服务。在 macOS、Ubuntu Linux 上使用 \mbox{Qwen3.5-0.8B} 完整权重验证 CPU 推理、对话和流式输出。通过 Qwen3 CPU 参考测试验证 \mbox{P/D} 数值一致性及 KV 损坏检测。已接入 CUDA、Mooncake。GPU 推理与 \mbox{P/D} 网络传输待验证。
+\item 构建调度、执行与路由分离的推理引擎，实现连续组 batch、分页 KV、前缀复用及 OpenAI HTTP/gRPC 服务；在 CPU 上验证 \mbox{Qwen3.5-0.8B} 真实权重流式推理，并通过原生 TCP 验证 P/D KV 传输与缓存完整性检测；另以合成测试验证混合状态传输。
 \end{itemize}
 \vspace{2pt}
-\compactproject{NexusKV · 跨引擎状态复用}{2025.04 - 至今}{https://github.com/imReese/NexusKV}{Go / Rust / Python}
+\compactproject{NexusKV · 推理缓存数据面}{2025.04 - 至今}{https://github.com/imReese/NexusKV}{Go / Rust / Python}
 \begin{itemize}
-\item 分离复用判断与数据传输。用 Rust 实现最长前缀匹配，确定可复用部分与待计算部分。通过 PyO3 对接 Python。主机内存存储有容量上限。通过身份隔离、缓存淘汰及后端不支持时的回退测试。
+\item 设计跨引擎统一状态身份、语义及布局兼容契约，分离匹配、复用规划、物化与运行时验收；用 Rust 实现最长前缀及部分命中规划与并发索引，经 PyO3 对接 Python，实现 DRAM 限容、身份隔离及回退策略，通过 SGLang/vLLM 模拟适配器验证复用生命周期。
 \end{itemize}
 \vspace{2pt}
-\compactproject{Locus · 状态感知的推理控制面}{2026.08 - 至今}{https://github.com/imReese/Locus}{Rust / Axum}
+\compactproject{Locus · 推理请求控制面}{2026.08 - 至今}{https://github.com/imReese/Locus}{Rust / Axum}
 \begin{itemize}
-\item 根据模型能力、实例负载和可复用状态的位置选择执行实例。分离调度规划与执行。执行前重新校验计划。处理资源预留、回退及请求取消后的资源清理。使用 OpenAI/Anthropic 官方 SDK 和本地模拟后端，验证流式输出和客户端断连后取消请求的传递。
+\item 设计状态感知路由，结合模型语义、租户策略、实例负载和缓存位置进行请求放置；分离路由决策、资源预留和请求转发，实现 SGLang/vLLM 适配、NexusKV 跨进程协议桥接；以模拟后端验证 OpenAI/Anthropic SDK 流式输出、断连取消及回退。
+\end{itemize}
+
+\cvsection{开源贡献}
+\begin{itemize}
+\item \href{https://github.com/guidance-ai/llguidance/pull/431}{\textbf{llguidance \#431（已合入）}}：修复约束解码 int64 范围溢出，补充 JSON Schema/Regex 回归测试。
+\item \href{https://github.com/sgl-project/sglang/pull/35645}{\textbf{SGLang \#35645}}：修复 chunk 预算耗尽后的无效前缀匹配与缓存回载，\href{https://github.com/ormandj/sglang-glm53-flash-sm120/blob/v0.4.2/stack.lock.json}{方案被下游集成}。
 \end{itemize}
 
 \cvsection{技术技能}
-\lead{推理系统}熟悉 SGLang、vLLM、DeepInfer，了解 Mooncake Store。\par
+\lead{推理系统}熟悉 SGLang、vLLM、DeepInfer、Mooncake Store；CUDA 流与同步、NCCL、RDMA/GDR。\par
 \lead{编程与工程}C/C++、Python、Go、Rust、Shell；Linux、Docker、Kubernetes、Git、CMake。
 
 \cvsection{教育背景}

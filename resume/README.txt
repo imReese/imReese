@@ -24,12 +24,12 @@
    cp .build/main.pdf main.pdf
 
 仓库入口与下载路径保持为 resume/main.tex、resume/main.pdf；.build/ 仅用于临时编译产物。
-源码沿用 V22：正文显式设置为 11pt / 15pt；article 的 10pt 类选项不改变正文大小。
+公开版面向大模型推理系统研发岗位，保留架构与开源贡献，省略具体线上性能数据及内部部署细节。
 
 另需常规 fontspec、geometry、enumitem、graphicx、fix-cm、hyperref 包。
 无需安装 Noto 字体，无需自定义 resume.cls，无需 xeCJK。
-一页 A4，正文 11pt、行距 15pt，左右页边距 17mm。
-项目标题和 RFC 编号保留可点击链接。
+一页 A4，正文 10pt、行距 13.35pt，左右页边距 17mm。
+项目标题和开源 PR 编号保留可点击链接。
 
 字体来源与许可
 官方包说明：https://ctan.org/pkg/arphic-ttf
